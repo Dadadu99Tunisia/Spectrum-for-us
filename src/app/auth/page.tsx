@@ -131,7 +131,18 @@ function AuthForm() {
         setError(error.message === "Invalid login credentials"
           ? C.invalidCredentials
           : error.message);
+        setLoading(false);
       } else {
+        // ⚠️ Safari iOS : le cookie de session est écrit de façon asynchrone.
+        // Recharger la page tout de suite peut partir AVANT l'écriture → la page
+        // d'arrivée ne voit pas de session → le garde renvoie au login (boucle).
+        // On confirme donc que la session est bien lisible avant de naviguer.
+        let ok = false;
+        for (let i = 0; i < 8 && !ok; i++) {
+          const { data } = await supabase.auth.getSession();
+          ok = !!data.session;
+          if (!ok) await new Promise((r) => setTimeout(r, 250));
+        }
         window.location.assign(redirect || "/");
       }
     } else {
