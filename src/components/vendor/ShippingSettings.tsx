@@ -85,18 +85,19 @@ export function ShippingSettings({ shopId, initial, initialSelfShip = true }: { 
               Tu expédies avec ton transporteur habituel (Mondial Relay, La Poste…). <strong>Tu reçois les frais de port</strong> avec ton versement. Tu saisis le n° de suivi à l’envoi.
             </p>
           </button>
-          <button type="button" onClick={() => setSelfShip(false)}
-            className="text-left rounded-2xl border p-4 transition-all"
-            style={!selfShip ? { borderColor: "#7A2BF0", boxShadow: "inset 0 0 0 1px #7A2BF0", background: "rgba(122,43,240,0.04)" } : { borderColor: "rgba(16,16,20,0.12)" }}>
+          <div
+            className="text-left rounded-2xl border p-4 opacity-60 cursor-not-allowed select-none"
+            style={{ borderColor: "rgba(16,16,20,0.12)" }}
+            aria-disabled title="Bientôt disponible">
             <div className="flex items-center gap-2 mb-1.5">
               <Sparkles size={16} className="text-[#7A2BF0]" />
               <span className="font-hanken text-sm font-semibold text-[#101014]">Spectrum gère pour moi</span>
-              {!selfShip && <Check size={14} className="text-[#7A2BF0] ml-auto" />}
+              <span className="ml-auto font-mono text-[9px] uppercase tracking-wide px-1.5 py-0.5 rounded-full bg-[#7A2BF0]/10 text-[#7A2BF0]">Bientôt</span>
             </div>
             <p className="font-hanken text-[12.5px] text-[#101014]/55 leading-snug">
-              Spectrum fournit une <strong>étiquette prépayée</strong> : tu imprimes, tu déposes le colis, rien à avancer. La plateforme garde les frais de port.
+              Bientôt : Spectrum fournira une <strong>étiquette prépayée</strong> (tu imprimes, tu déposes, rien à avancer). En attendant, tu gères ta livraison toi-même.
             </p>
-          </button>
+          </div>
         </div>
       </div>
 
