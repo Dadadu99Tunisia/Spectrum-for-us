@@ -1,7 +1,7 @@
 "use client";
 import { useEffect, useState, useCallback } from "react";
 import { createClient } from "@/lib/supabase/client";
-import { Package, MapPin, Truck, Hand, Check, Loader2, ExternalLink } from "lucide-react";
+import { Package, MapPin, Truck, Hand, Check, Loader2 } from "lucide-react";
 
 type Shipment = {
   id: string; order_id: string; method_type: "relay" | "home" | "pickup"; method_label: string | null;
@@ -45,21 +45,6 @@ export function ShipmentsManager({ shopId }: { shopId: string }) {
     setBusy(null);
     if (res.ok) load();
     else { const j = await res.json().catch(() => ({})); alert("Erreur : " + (j.error ?? res.status)); }
-  };
-
-  const genLabel = async (id: string) => {
-    setBusy(id);
-    const res = await fetch("/api/vendor/sendcloud-label", {
-      method: "POST", headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ shipment_id: id }),
-    });
-    const j = await res.json().catch(() => ({}));
-    setBusy(null);
-    if (res.ok) {
-      if (j.price != null) alert(`Étiquette générée ✓\n${j.method ?? ""}${j.price != null ? ` · ${Number(j.price).toFixed(2)} €` : ""}`);
-      if (j.label_url) window.open(j.label_url, "_blank");
-      load();
-    } else alert("Erreur : " + (j.error ?? res.status));
   };
 
   if (items === null) return <div className="flex items-center gap-2 text-[#101014]/40 py-4"><Loader2 size={15} className="animate-spin" /> Chargement des colis…</div>;
@@ -117,10 +102,10 @@ export function ShipmentsManager({ shopId }: { shopId: string }) {
                     className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#101014] text-white font-hanken text-xs hover:brightness-125 disabled:opacity-40">
                     {busy === s.id ? <Loader2 size={12} className="animate-spin" /> : <Check size={12} />} Marquer expédié
                   </button>
-                  <button onClick={() => genLabel(s.id)} disabled={busy === s.id}
-                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-[#FF2DA0]/40 text-[#FF2DA0] font-hanken text-xs hover:bg-[#FF2DA0]/5 disabled:opacity-40">
-                    🏷️ Étiquette Sendcloud
-                  </button>
+                  <a href={`/vendeur/bordereau/${s.id}`} target="_blank" rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-[#FF2DA0]/40 text-[#FF2DA0] font-hanken text-xs hover:bg-[#FF2DA0]/5">
+                    🖨️ Bon d&apos;expédition
+                  </a>
                 </div>
               ) : (
                 <div className="flex flex-wrap items-center justify-between gap-2">
